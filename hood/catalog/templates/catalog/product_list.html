@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>محصولات ایزاکو</title>
+</head>
+<body>
+  <h1>محصولات</h1>
+  {% for product in products %}
+    <article>
+      <h2>{{ product.title }}</h2>
+      <p>مدل: {{ product.model_number }}</p>
+      <p>نوع: {{ product.category.name }}</p>
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.title }}" width="320">
+      {% endif %}
+      <ul>
+        {% for f in product.features.all %}
+          <li>{{ f.text }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+  {% empty %}
+    <p>هنوز محصولی ثبت نشده است.</p>
+  {% endfor %}
+</body>
+</html>
