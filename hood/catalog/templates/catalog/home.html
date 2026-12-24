@@ -1,0 +1,880 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ایزاکو | محصولات آشپزخانه ایزاکو — IZAGO</title>
+<meta name="description" content="ایزاکو؛ تعریف استانداردی فراتر در تجهیزات آشپزخانه. هود، اجاق گاز، فر توکار، سینک و شیرآلات با کیفیت، نوآوری و عملکرد بی‌نقص." />
+
+<!-- Vazirmatn (Persian font) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  /* ---------- Theme tokens ----------
+     Default = MODERATE dark (not pitch black):
+       page #212121 · alt sections #262626 · cards #2D2D2D · header #181818
+     Light mode is available from the header toggle. Semantic colors below
+     (surface / alt / panel / main / muted / line / bar) switch via CSS
+     variables, so a single class set works in both modes. */
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          surface: 'rgb(var(--bg) / <alpha-value>)',
+          alt:     'rgb(var(--alt) / <alpha-value>)',
+          panel:   'rgb(var(--panel) / <alpha-value>)',
+          main:    'rgb(var(--text) / <alpha-value>)',
+          muted:   'rgb(var(--muted) / <alpha-value>)',
+          line:    'rgb(var(--line) / <alpha-value>)',
+          bar:     'rgb(var(--bar) / <alpha-value>)',
+          ink: '#171717',
+          gold: { DEFAULT:'#C6A15B', dark:'#A9823F', light:'#E7CE8F' }
+        },
+        fontFamily: { vazir: ['Vazirmatn','Tahoma','sans-serif'] },
+        boxShadow: {
+          card: '0 10px 35px rgba(0,0,0,.18)',
+          cardHover: '0 22px 45px rgba(0,0,0,.30)'
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* Moderate dark palette (default) */
+  :root{
+    --bg:    33 33 33;     /* #212121 page */
+    --alt:   38 38 38;     /* #262626 alt sections */
+    --panel: 45 45 45;     /* #2D2D2D cards */
+    --text:  242 240 235;  /* warm off-white */
+    --muted: 176 171 161;  /* soft warm grey */
+    --line:  255 255 255;
+    --bar:   24 24 24;     /* #181818 header */
+  }
+  /* Light mode */
+  html.light{
+    --bg:    247 245 240;
+    --alt:   238 235 228;
+    --panel: 255 255 255;
+    --text:  32 32 32;
+    --muted: 102 102 98;
+    --line:  0 0 0;
+    --bar:   24 24 24;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Vazirmatn',Tahoma,sans-serif}
+  .gold-grad{background:linear-gradient(135deg,#8a6a2a 0%,#c9a44f 38%,#f0d48a 55%,#b18a3e 100%)}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+  /* Theme transition (soft, not flashing) */
+  body, .themed{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+</style>
+</head>
+
+<body class="bg-surface text-main font-vazir antialiased overflow-x-hidden transition-colors duration-300">
+
+<!-- ================= HEADER (black bar + white search pill, like supplied mockup) ================= -->
+<header class="fixed top-0 inset-x-0 z-50 bg-bar text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px] gap-4">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <span class="text-[28px] leading-none font-black tracking-[0.18em]" dir="ltr">IZAGO</span>
+        <span class="hidden md:block w-px h-8 bg-white/20"></span>
+        <span class="hidden md:block text-sm text-white/70 leading-tight">محصولات<br>آشپزخانه</span>
+      </a>
+
+      <!-- Nav -->
+      <nav class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
+        <a href="#home" class="hover:text-gold transition">صفحه اصلی</a>
+        <a href="#products" class="hover:text-gold transition">محصولات ما</a>
+        <a href="#about" class="hover:text-gold transition">درباره ما</a>
+        <a href="#contact" class="hover:text-gold transition">ارتباط با ما</a>
+      </nav>
+
+      <!-- Search pill + theme toggle + cart -->
+      <div class="flex items-center gap-3">
+        <label class="hidden sm:flex items-center bg-white text-ink rounded-full h-11 w-[190px] xl:w-[250px] px-3 gap-2 focus-within:ring-2 ring-gold">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+          <input id="siteSearch" type="text" placeholder="جستجوی محصول…" class="w-full bg-transparent outline-none text-sm placeholder:text-neutral-400">
+        </label>
+
+        <!-- Dark / Light toggle -->
+        <button id="themeBtn" class="relative w-11 h-11 rounded-full border border-white/25 flex items-center justify-center hover:border-gold hover:text-gold transition" aria-label="تغییر حالت روشن / تیره" title="تغییر حالت روشن / تیره">
+          <!-- sun (shown in dark mode) -->
+          <svg id="iconSun" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <!-- moon (shown in light mode) -->
+          <svg id="iconMoon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        </button>
+
+        <button class="relative w-11 h-11 rounded-full border border-white/25 flex items-center justify-center hover:border-gold hover:text-gold transition" aria-label="سبد خرید">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l2.4 12.4a1 1 0 001 .8h9.9a1 1 0 001-.8L21 7H6"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="19" cy="21" r="1" fill="currentColor"/></svg>
+          <span id="cartBadge" class="absolute -top-1 -left-1 bg-gold text-ink text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">۰</span>
+        </button>
+
+        <button id="menuBtn" class="lg:hidden w-11 h-11 rounded-full border border-white/25 flex items-center justify-center" aria-label="منو">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-bar px-6 py-5">
+    <nav class="flex flex-col gap-4 text-[15px]">
+      <a href="#home">صفحه اصلی</a>
+      <a href="#products">محصولات ما</a>
+      <a href="#about">درباره ما</a>
+      <a href="#contact">ارتباط با ما</a>
+      <label class="flex items-center bg-white text-ink rounded-full h-11 px-3 gap-2 mt-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+        <input id="siteSearchMobile" type="text" placeholder="جستجوی محصول…" class="w-full bg-transparent outline-none text-sm">
+      </label>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO — exactly like Structo: text 7/12 + rectangular 4-photo collage 5/12 ================= -->
+<section id="home" class="pt-[72px] bg-surface">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap -mx-3 gap-y-12 pt-12 lg:pt-20 pb-16">
+
+      <!-- Text column (Structo: w-7/12) -->
+      <div class="w-full lg:w-7/12 px-3 shrink-0">
+        <div class="w-full max-w-[640px]">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="h-px w-10 bg-gold"></span>
+            <span class="text-gold font-bold text-sm">محصولات آشپزخانه ایزاکو</span>
+          </div>
+
+          <h1 class="text-[42px] leading-[1.25] sm:text-[56px] lg:text-[68px] font-black tracking-tight">
+            آشپزخانه‌ای ماندگار می‌سازیم؛<br>
+            با <span class="text-gold">کیفیت</span> و یکپارچگی
+          </h1>
+
+          <p class="mt-6 text-lg sm:text-xl leading-9 text-muted">
+            شریک مورد اعتماد شما در تجهیز آشپزخانه‌های مسکونی و تجاری؛
+            هود، اجاق گاز و فر توکار با هماهنگی بی‌نقص میان نوآوری، کیفیت و عملکرد.
+          </p>
+
+          <!-- Buttons (Structo style: filled accent + outline, asymmetric corner on hover) -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#products" class="inline-flex items-center justify-center gap-3 bg-gold text-ink font-bold px-8 py-3.5 transition-all duration-300 hover:[border-radius:16px_0_16px_0] hover:bg-gold-light">
+              مشاهده محصولات
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-3 border border-line/40 text-main font-bold px-8 py-3.5 transition-all duration-300 hover:bg-gold hover:text-ink hover:border-gold hover:[border-radius:0_16px_0_16px]">
+              تماس با ما
+            </a>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm font-semibold text-muted">
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span> ضمانت اصالت کالا</span>
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span> نصب تخصصی در محل</span>
+            <span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span> ارسال سراسری</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rectangular 4-photo collage (Structo: w-5/12, grid-cols-3) -->
+      <div class="w-full lg:w-5/12 px-3 shrink-0">
+        <div id="heroCollage" class="grid grid-cols-3 grid-rows-4 gap-3 sm:gap-4 h-[420px] sm:h-[520px] lg:h-full lg:min-h-[540px]">
+
+          <!-- 1: tall, top of the side column -->
+          <figure class="col-span-1 row-span-2 overflow-hidden bg-alt group transition-transform duration-200 ease-out" data-depth="5">
+            <img src="{% static 'catalog/img/hero-hood.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="هود مشکی مدرن ایزاکو">
+          </figure>
+
+          <!-- 2: large main photo -->
+          <figure class="col-span-2 row-span-3 overflow-hidden bg-alt group transition-transform duration-200 ease-out" data-depth="10">
+            <img src="{% static 'catalog/img/hero-kitchen.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="آشپزخانه مدرن با هود و اجاق استیل ایزاکو">
+          </figure>
+
+          <!-- 3: tall, bottom of the side column -->
+          <figure class="col-span-1 row-span-2 overflow-hidden bg-alt group transition-transform duration-200 ease-out" data-depth="5">
+            <img src="{% static 'catalog/img/product-hob-steel.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اجاق گاز استیل چهار شعله ایزاکو">
+          </figure>
+
+          <!-- 4: wide strip at the bottom -->
+          <figure class="col-span-2 row-span-1 overflow-hidden bg-alt group transition-transform duration-200 ease-out" data-depth="10">
+            <img src="{% static 'catalog/img/hero-marble.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="آشپزخانه با صفحه مرمر و اجاق مشکی ایزاکو">
+          </figure>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST / PARTNERS (Structo: 50k+ Trusted Partners) ================= -->
+<section class="bg-alt border-y border-line/10 py-10 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="text-center font-extrabold text-lg">اعتماد بیش از <span class="text-gold">۱۲٬۰۰۰</span> آشپزخانه و پروژه در سراسر کشور</p>
+    <div class="mt-7 flex flex-wrap justify-center items-center gap-x-12 gap-y-5 text-muted/70 font-black text-lg tracking-wide">
+      <span class="hover:text-main transition" dir="ltr">IZAGO</span>
+      <span class="hover:text-main transition text-base">گروه ساختمانی آریا</span>
+      <span class="hover:text-main transition" dir="ltr">KITCHEN+</span>
+      <span class="hover:text-main transition text-base">هتل‌های مهر</span>
+      <span class="hover:text-main transition" dir="ltr">MODERNHOME</span>
+      <span class="hover:text-main transition text-base">پیمانکاران پارسیان</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PRODUCTS (Structo: Featured Projects / See All) ================= -->
+<section id="products" class="py-20 lg:py-24 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="h-px w-10 bg-gold"></span>
+          <span class="text-gold font-bold text-sm">کالکشن منتخب</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black leading-tight">محصولات ویژه ایزاکو</h2>
+        <p class="mt-4 text-muted leading-8 max-w-2xl">هود، اجاق گاز و فر توکار با طراحی مینیمال مشکی و استیل — هماهنگ با هر آشپزخانه مدرن. قیمت‌ها به تومان است و نصب تخصصی روی همه محصولات ارائه می‌شود.</p>
+      </div>
+      <a href="#products" class="h-12 px-6 rounded-md bg-gold text-ink font-bold flex items-center gap-2 hover:bg-gold-light transition">
+        مشاهده همه محصولات
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></svg>
+      </a>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="mt-10 flex gap-2.5 overflow-x-auto no-scrollbar pb-1 reveal" id="filters">
+      <button data-filter="all" class="filter-btn shrink-0 h-11 px-6 rounded-full bg-gold text-ink font-bold text-sm transition">همه محصولات</button>
+      <button data-filter="hood" class="filter-btn shrink-0 h-11 px-6 rounded-full bg-panel border border-line/15 font-bold text-sm hover:border-gold transition">هود</button>
+      <button data-filter="hob" class="filter-btn shrink-0 h-11 px-6 rounded-full bg-panel border border-line/15 font-bold text-sm hover:border-gold transition">اجاق گاز</button>
+      <button data-filter="oven" class="filter-btn shrink-0 h-11 px-6 rounded-full bg-panel border border-line/15 font-bold text-sm hover:border-gold transition">فر توکار</button>
+      <button data-filter="sink" class="filter-btn shrink-0 h-11 px-6 rounded-full bg-panel border border-line/15 font-bold text-sm hover:border-gold transition">سینک و شیرآلات</button>
+    </div>
+
+    <p id="noResult" class="hidden mt-10 text-center text-muted font-semibold py-10 bg-alt rounded-2xl">محصولی با این جستجو پیدا نشد. عبارت دیگری را امتحان کنید.</p>
+
+    <!-- ===== PRODUCT CARDS ===== -->
+    <div id="productGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- CARD 1 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="hood" data-title="هود شومینه‌ای مشکی ایزاکو مدل اچ ۹۰۰">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-hood-black.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="هود شومینه‌ای مشکی ایزاکو">
+          <span class="absolute top-3 right-3 bg-gold text-ink text-xs font-extrabold px-3 py-1.5 rounded-full">پرفروش</span>
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg>
+          </button>
+          <span class="absolute bottom-3 right-3 bg-black/70 backdrop-blur text-white text-[11px] font-bold px-2.5 py-1 rounded-md">تهران، ۱۴۰۴ • نصب‌شده</span>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">هود شومینه‌ای</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">هود شومینه‌ای مشکی مدل H-900</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★★ <span class="text-muted text-xs font-medium mr-1">(۱۲۸ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">شیشه سکوریت</span>
+            <span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">سنسور لمسی</span>
+            <span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">۹۰۰ مترمکعب/ساعت</span>
+          </div>
+          <div class="mt-4 flex items-end gap-2">
+            <span class="text-xl font-black">۱۲٬۴۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span>
+            <span class="text-sm text-muted line-through mb-0.5">۱۴٬۸۰۰٬۰۰۰</span>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button>
+            <a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="hob" data-title="اجاق گاز شیشه‌ای مشکی پنج شعله ایزاکو">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-hob-black.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اجاق گاز شیشه‌ای مشکی ایزاکو">
+          <span class="absolute top-3 right-3 bg-white text-ink text-xs font-extrabold px-3 py-1.5 rounded-full">جدید</span>
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">اجاق گاز رومیزی</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">اجاق گاز شیشه‌ای مشکی ۵ شعله G-520</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★★ <span class="text-muted text-xs font-medium mr-1">(۹۶ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">شیشه ۸ میلی‌متر</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">فندک اتوماتیک</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۱۸٬۹۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="oven" data-title="فر توکار برقی استیل ایزاکو">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-oven.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="فر توکار برقی استیل ایزاکو">
+          <span class="absolute top-3 right-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full">٪۱۵ تخفیف</span>
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">فر توکار</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">فر توکار برقی استیل مدل O-650</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★★ <span class="text-muted text-xs font-medium mr-1">(۷۴ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">۷۲ لیتر</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">فن کانوکشن</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">نمایشگر لمسی</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۲۴٬۵۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span><span class="text-sm text-muted line-through mb-0.5">۲۸٬۹۰۰٬۰۰۰</span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="hood" data-title="هود استیل زیرکابینتی ایزاکو">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-hood-steel.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="هود استیل زیرکابینتی ایزاکو">
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">هود زیرکابینتی</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">هود استیل زیرکابینتی مدل H-720</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★☆ <span class="text-muted text-xs font-medium mr-1">(۵۱ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">استیل ضدزنگ</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">صدای کم</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۹٬۸۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span><span class="text-sm text-muted line-through mb-0.5">۱۱٬۲۰۰٬۰۰۰</span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="hob" data-title="اجاق گاز استیل چهار شعله ایزاکو">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-hob-steel.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اجاق گاز استیل چهار شعله ایزاکو">
+          <span class="absolute top-3 right-3 bg-gold text-ink text-xs font-extrabold px-3 py-1.5 rounded-full">پرفروش</span>
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">اجاق گاز رومیزی</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">اجاق گاز استیل ۴ شعله G-410</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★★ <span class="text-muted text-xs font-medium mr-1">(۱۱۲ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">سرشعله ایتالیایی</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">شبکه چدنی</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۱۴٬۶۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="hood" data-title="هود مخفی توکار زیر کابینتی ایزاکو">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-hood-hidden.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="هود مخفی توکار ایزاکو">
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">هود مخفی</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">هود مخفی توکار مدل H-300</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★☆ <span class="text-muted text-xs font-medium mr-1">(۴۳ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">کاملاً توکار</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">نور زیرکابینتی</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۸٬۹۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+      <!-- CARD 7 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="sink" data-title="سینک ظرفشویی استیل ایزاکو شیرآلات">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-sink.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="سینک ظرفشویی استیل و شیرآلات ایزاکو">
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">سینک و شیرآلات</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">سینک استیل تک‌لگن S-780 + شیر</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★★ <span class="text-muted text-xs font-medium mr-1">(۶۷ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">استیل ۳۰۴</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">شیر شاوری</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۶٬۷۵۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span><span class="text-sm text-muted line-through mb-0.5">۷٬۹۰۰٬۰۰۰</span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+      <!-- CARD 8 -->
+      <article class="product-card group bg-panel rounded-2xl border border-line/10 shadow-card hover:shadow-cardHover hover:-translate-y-1.5 transition-all duration-300 overflow-hidden reveal" data-category="hob" data-title="اجاق گاز رومیزی مشکی مرمر ایزاکو">
+        <div class="relative overflow-hidden aspect-[4/3]">
+          <img src="{% static 'catalog/img/product-hob-marble.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اجاق گاز مشکی روی صفحه مرمر">
+          <span class="absolute top-3 right-3 bg-white text-ink text-xs font-extrabold px-3 py-1.5 rounded-full">جدید</span>
+          <button class="fav-btn absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-neutral-500 hover:text-red-500 transition" aria-label="علاقه‌مندی"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/></svg></button>
+        </div>
+        <div class="p-5">
+          <p class="text-gold text-xs font-extrabold tracking-wide">اجاق گاز رومیزی</p>
+          <h3 class="mt-1.5 font-extrabold text-[17px] leading-7">اجاق گاز مشکی مدل G-540</h3>
+          <div class="mt-2 flex items-center gap-1 text-gold text-sm">★★★★★ <span class="text-muted text-xs font-medium mr-1">(۳۸ نظر)</span></div>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">۴ شعله</span><span class="text-[11px] bg-alt border border-line/10 rounded-full px-2.5 py-1 font-semibold text-muted">ولوم فلزی</span></div>
+          <div class="mt-4 flex items-end gap-2"><span class="text-xl font-black">۱۶٬۳۰۰٬۰۰۰ <span class="text-xs font-bold text-muted">تومان</span></span></div>
+          <div class="mt-4 flex gap-2"><button class="add-cart flex-1 h-11 rounded-md bg-gold text-ink text-sm font-bold hover:bg-gold-light transition">افزودن به سبد</button><a href="#contact" class="flex-1 h-11 rounded-md border border-line/30 text-sm font-bold flex items-center justify-center hover:border-gold hover:text-gold transition">جزئیات</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT + COUNTERS (Structo About) ================= -->
+<section id="about" class="py-20 lg:py-24 bg-alt scroll-mt-20 overflow-hidden transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+
+    <div class="relative reveal">
+      <div class="overflow-hidden shadow-cardHover aspect-[4/3]">
+        <img src="{% static 'catalog/img/gallery-hood-stove.jpg' %}" class="w-full h-full object-cover" alt="آشپزخانه مدرن با هود، اجاق و فر ایزاکو">
+      </div>
+      <div class="absolute -bottom-8 -left-2 sm:left-8 w-52 sm:w-64 overflow-hidden border-8 border-alt shadow-2xl hidden sm:block transition-colors duration-300">
+        <img src="{% static 'catalog/img/product-hood-steel.jpg' %}" class="w-full h-44 object-cover" alt="جزییات هود استیل ایزاکو">
+      </div>
+      <div class="absolute -top-5 right-6 bg-gold text-ink px-4 py-3 shadow-xl rotate-3 text-center">
+        <span class="font-black text-2xl leading-none block">۲۰+</span>
+        <span class="text-[11px] font-bold">سال تجربه</span>
+      </div>
+    </div>
+
+    <div class="reveal lg:pt-10">
+      <div class="flex items-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">درباره ایزاکو</span></div>
+      <h2 class="text-3xl sm:text-4xl font-black leading-tight">ساختن کیفیت از پایه‌ی آشپزخانه</h2>
+      <p class="mt-5 text-muted leading-9">
+        ایزاکو با بیش از دو دهه تجربه، استانداردی فراتر در تجهیزات آشپزخانه تعریف کرده است؛ تلفیق مهندسی دقیق و طراحی ماندگار، و خلق کمال و زیبایی در جزئیات آشپزخانه مدرن. همنشینی هنر معماری و کارایی بی‌نقص؛ تجربه‌ای پایدار از کیفیت و آرامش در قلب خانه.
+      </p>
+
+      <div class="mt-9 grid grid-cols-3 gap-4 text-center sm:text-right">
+        <div class="bg-panel rounded-2xl p-4 sm:p-5 shadow-card">
+          <p class="text-2xl sm:text-3xl font-black"><span class="counter" data-target="12000">۰</span>+</p>
+          <p class="text-xs sm:text-sm font-bold text-muted mt-1">آشپزخانه تجهیز‌شده</p>
+        </div>
+        <div class="bg-panel rounded-2xl p-4 sm:p-5 shadow-card">
+          <p class="text-2xl sm:text-3xl font-black"><span class="counter" data-target="350">۰</span>+</p>
+          <p class="text-xs sm:text-sm font-bold text-muted mt-1">مدل محصول فعال</p>
+        </div>
+        <div class="bg-panel rounded-2xl p-4 sm:p-5 shadow-card">
+          <p class="text-2xl sm:text-3xl font-black"><span class="counter" data-target="98">۰</span>٪</p>
+          <p class="text-xs sm:text-sm font-bold text-muted mt-1">رضایت مشتریان</p>
+        </div>
+      </div>
+
+      <a href="#services" class="mt-9 inline-flex px-7 py-3.5 rounded-md bg-gold text-ink font-bold gap-2 hover:bg-gold-light transition">
+        بیشتر درباره ما بدانید
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES (Structo: Quality / Innovation / Sustainability / Reliability) ================= -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="flex items-center justify-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">چرا ایزاکو؟</span><span class="h-px w-10 bg-gold"></span></div>
+      <h2 class="text-3xl sm:text-4xl font-black">خلق کمال، از زمین تا قلب آشپزخانه</h2>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal group bg-panel border border-line/10 rounded-2xl p-7 hover:border-gold hover:shadow-cardHover transition">
+        <div class="w-14 h-14 rounded-2xl bg-gold text-ink flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        </div>
+        <h3 class="mt-5 font-extrabold text-lg">کیفیت</h3>
+        <p class="mt-2 text-sm leading-7 text-muted">تعهد به بالاترین استانداردها در هر قطعه، از شیشه سکوریت تا سرشعله ایتالیایی.</p>
+      </div>
+      <div class="reveal group bg-panel border border-line/10 rounded-2xl p-7 hover:border-gold hover:shadow-cardHover transition">
+        <div class="w-14 h-14 rounded-2xl bg-gold text-ink flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0012 3z"/></svg>
+        </div>
+        <h3 class="mt-5 font-extrabold text-lg">نوآوری</h3>
+        <p class="mt-2 text-sm leading-7 text-muted">سنسور لمسی، فن کم‌صدا و کنترل هوشمند؛ تکنولوژی امروز، برای آشپزخانه فردا.</p>
+      </div>
+      <div class="reveal group bg-panel border border-line/10 rounded-2xl p-7 hover:border-gold hover:shadow-cardHover transition">
+        <div class="w-14 h-14 rounded-2xl bg-gold text-ink flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zm0 0c3-6 7-9 11-11"/></svg>
+        </div>
+        <h3 class="mt-5 font-extrabold text-lg">مصرف بهینه</h3>
+        <p class="mt-2 text-sm leading-7 text-muted">رده انرژی بالا و مصرف گاز و برق کمتر؛ زیبا برای خانه، بهینه برای هزینه‌ها.</p>
+      </div>
+      <div class="reveal group bg-panel border border-line/10 rounded-2xl p-7 hover:border-gold hover:shadow-cardHover transition">
+        <div class="w-14 h-14 rounded-2xl bg-gold text-ink flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2"/></svg>
+        </div>
+        <h3 class="mt-5 font-extrabold text-lg">اعتماد و گارانتی</h3>
+        <p class="mt-2 text-sm leading-7 text-muted">گارانتی معتبر، خدمات پس از فروش سراسری و نصب سر وقت، بدون استرس.</p>
+      </div>
+    </div>
+
+    <!-- Gallery strip -->
+    <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+      <figure class="group relative overflow-hidden aspect-[4/3]"><img src="{% static 'catalog/img/product-hood-black.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="هود مشکی ایزاکو"><figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-bold p-4 pt-10 opacity-0 group-hover:opacity-100 transition">هود شومینه‌ای مشکی</figcaption></figure>
+      <figure class="group relative overflow-hidden aspect-[4/3]"><img src="{% static 'catalog/img/hero-marble.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="آشپزخانه مرمر ایزاکو"><figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-bold p-4 pt-10 opacity-0 group-hover:opacity-100 transition">آشپزخانه مرمر مدرن</figcaption></figure>
+      <figure class="group relative overflow-hidden aspect-[4/3]"><img src="{% static 'catalog/img/product-hob-steel.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اجاق گاز استیل ایزاکو"><figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-bold p-4 pt-10 opacity-0 group-hover:opacity-100 transition">اجاق گاز استیل</figcaption></figure>
+      <figure class="group relative overflow-hidden aspect-[4/3]"><img src="{% static 'catalog/img/gallery-hood-stove.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="ست کامل آشپزخانه ایزاکو"><figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-bold p-4 pt-10 opacity-0 group-hover:opacity-100 transition">ست کامل ایزاکو</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS (Structo: How We Bring Your Vision to Life) ================= -->
+<section class="py-20 bg-bar text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="flex items-center justify-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">مسیر همکاری</span><span class="h-px w-10 bg-gold"></span></div>
+      <h2 class="text-3xl sm:text-4xl font-black">از انتخاب تا نصب، در چند قدم ساده</h2>
+      <p class="mt-4 text-white/60 leading-8">مشابه مسیر Structo برای پروژه‌ها؛ اینجا برای تجهیز آشپزخانه شما، قدم‌به‌قدم و شفاف.</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal group rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-gold/60 transition">
+        <div class="h-44 overflow-hidden"><img src="{% static 'catalog/img/product-sink.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="مشاوره انتخاب سینک و شیرآلات"></div>
+        <div class="p-6"><span class="text-gold font-black text-sm">قدم ۰۱</span><h3 class="mt-1 font-extrabold text-lg">مشاوره تخصصی</h3><p class="mt-2 text-sm leading-7 text-white/60">شنیدن سلیقه و نیاز شما و پیشنهاد بهترین مدل‌ها برای فضای آشپزخانه.</p></div>
+      </div>
+      <div class="reveal group rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-gold/60 transition">
+        <div class="h-44 overflow-hidden"><img src="{% static 'catalog/img/about-kitchen.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اندازه‌گیری آشپزخانه"></div>
+        <div class="p-6"><span class="text-gold font-black text-sm">قدم ۰۲</span><h3 class="mt-1 font-extrabold text-lg">اندازه‌گیری و بررسی</h3><p class="mt-2 text-sm leading-7 text-white/60">بررسی محل نصب، ابعاد کابینت و مسیر خروجی هود پیش از خرید.</p></div>
+      </div>
+      <div class="reveal group rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-gold/60 transition">
+        <div class="h-44 overflow-hidden"><img src="{% static 'catalog/img/product-hob-steel.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="انتخاب و هماهنگی ست آشپزخانه"></div>
+        <div class="p-6"><span class="text-gold font-black text-sm">قدم ۰۳</span><h3 class="mt-1 font-extrabold text-lg">انتخاب و هماهنگی</h3><p class="mt-2 text-sm leading-7 text-white/60">انتخاب ست هماهنگ هود، اجاق و فر با طراحی یکپارچه مشکی/استیل.</p></div>
+      </div>
+      <div class="reveal group rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-gold/60 transition">
+        <div class="h-44 overflow-hidden"><img src="{% static 'catalog/img/gallery-marble-left.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="نصب نهایی آشپزخانه"></div>
+        <div class="p-6"><span class="text-gold font-black text-sm">قدم ۰۴</span><h3 class="mt-1 font-extrabold text-lg">ارسال و نصب نهایی</h3><p class="mt-2 text-sm leading-7 text-white/60">تحویل، نصب تمیز توسط تکنسین مجرب و تحویل با همراهی آموزش استفاده.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES / CATEGORIES (Structo: Specialized Services) ================= -->
+<section id="services" class="py-20 lg:py-24 bg-alt scroll-mt-20 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+      <div>
+        <div class="flex items-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">دسته‌بندی‌ها</span></div>
+        <h2 class="text-3xl sm:text-4xl font-black">خدمات و محصولات تخصصی</h2>
+      </div>
+      <p class="text-muted leading-8 max-w-md">هر دسته، یک تخصص جداگانه؛ از هود مخفی تا فر توکار، با گارانتی و نصب ایزاکو.</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="serviceGrid"></div>
+  </div>
+</section>
+
+<!-- ================= RECENT KITCHENS (Structo: Recent Completed Projects) ================= -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="flex items-center justify-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">نمونه‌کارها</span><span class="h-px w-10 bg-gold"></span></div>
+      <h2 class="text-3xl sm:text-4xl font-black">آشپزخانه‌های تازه تجهیز‌شده</h2>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <a href="#contact" class="reveal group block overflow-hidden shadow-card hover:shadow-cardHover transition bg-panel">
+        <div class="h-56 overflow-hidden"><img src="{% static 'catalog/img/hero-kitchen.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="پروژه آشپزخانه مدرن تهران"></div>
+        <div class="p-5"><h3 class="font-extrabold">آشپزخانه مدرن سفید و مشکی</h3><p class="text-sm text-muted mt-1">تهران • ست کامل هود و اجاق • ۱۴۰۴</p></div>
+      </a>
+      <a href="#contact" class="reveal group block overflow-hidden shadow-card hover:shadow-cardHover transition bg-panel">
+        <div class="h-56 overflow-hidden"><img src="{% static 'catalog/img/hero-marble.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="پروژه آشپزخانه مرمر اصفهان"></div>
+        <div class="p-5"><h3 class="font-extrabold">آشپزخانه مرمر لوکس</h3><p class="text-sm text-muted mt-1">اصفهان • هود مخفی و اجاق مشکی • ۱۴۰۴</p></div>
+      </a>
+      <a href="#contact" class="reveal group block overflow-hidden shadow-card hover:shadow-cardHover transition bg-panel">
+        <div class="h-56 overflow-hidden"><img src="{% static 'catalog/img/gallery-hood-stove.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="پروژه آشپزخانه مینیمال مشهد"></div>
+        <div class="p-5"><h3 class="font-extrabold">آشپزخانه مینیمال خاکستری</h3><p class="text-sm text-muted mt-1">مشهد • هود، اجاق و فر توکار • ۱۴۰۳</p></div>
+      </a>
+      <a href="#contact" class="reveal group block overflow-hidden shadow-card hover:shadow-cardHover transition bg-panel">
+        <div class="h-56 overflow-hidden"><img src="{% static 'catalog/img/about-kitchen.jpg' %}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="پروژه آشپزخانه استیل شیراز"></div>
+        <div class="p-5"><h3 class="font-extrabold">آشپزخانه استیل حرفه‌ای</h3><p class="text-sm text-muted mt-1">شیراز • ست استیل ایزاکو • ۱۴۰۳</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS (Structo: What Our Customers Say) ================= -->
+<section class="py-20 bg-alt transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="flex items-center justify-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">نظرات مشتریان</span><span class="h-px w-10 bg-gold"></span></div>
+      <h2 class="text-3xl sm:text-4xl font-black">مشتریان ما چه می‌گویند؟</h2>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <blockquote class="reveal bg-panel rounded-2xl p-7 shadow-card">
+        <div class="text-gold">★★★★★</div>
+        <p class="mt-4 font-extrabold leading-7">«آشپزخانه قدیمی ما را به یک شاهکار مدرن تبدیل کردند!»</p>
+        <p class="mt-2 text-sm leading-7 text-muted">توجه به جزئیات و تعهد به کیفیت، کل فرایند را روان و بدون استرس کرد. نتیجه نهایی فراتر از انتظار ما بود.</p>
+        <footer class="mt-5 flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-gold text-ink font-black flex items-center justify-center">س</span><span><b class="block text-sm">سارا محمدی</b><span class="text-xs text-muted">صاحبخانه • تهران</span></span></footer>
+      </blockquote>
+      <blockquote class="reveal bg-gold text-ink rounded-2xl p-7 shadow-cardHover md:-translate-y-3">
+        <div>★★★★★</div>
+        <p class="mt-4 font-extrabold leading-7">«سر وقت، طبق بودجه و فراتر از انتظار!»</p>
+        <p class="mt-2 text-sm leading-7 text-ink/70">برای بازسازی بزرگ آشپزخانه مردد بودیم، اما تیم ایزاکو همه‌چیز را ساده کرد. کیفیت ساخت فوق‌العاده است و ما عاشق فضای جدیدمان هستیم.</p>
+        <footer class="mt-5 flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-ink text-gold font-black flex items-center justify-center">ج</span><span><b class="block text-sm">جنیفر کریمی</b><span class="text-xs text-ink/60">صاحبخانه • اصفهان</span></span></footer>
+      </blockquote>
+      <blockquote class="reveal bg-panel rounded-2xl p-7 shadow-card">
+        <div class="text-gold">★★★★★</div>
+        <p class="mt-4 font-extrabold leading-7">«بهترین سرمایه‌گذاری برای خانه خانواده ما.»</p>
+        <p class="mt-2 text-sm leading-7 text-muted">ایزاکو به نیازهای ما گوش داد و فضایی تحویل داد که برای خانواده در حال رشد ما ایده‌آل است. کیفیت متریال در همه جزئیات دیده می‌شود.</p>
+        <footer class="mt-5 flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-gold text-ink font-black flex items-center justify-center">د</span><span><b class="block text-sm">داود کریمی</b><span class="text-xs text-muted">صاحبخانه • شیراز</span></span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ + CONTACT ================= -->
+<section id="contact" class="py-20 lg:py-24 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14">
+
+    <div class="reveal">
+      <div class="flex items-center gap-3 mb-3"><span class="h-px w-10 bg-gold"></span><span class="text-gold font-bold text-sm">پرسش‌های پرتکرار</span></div>
+      <h2 class="text-3xl sm:text-4xl font-black">سؤالات شما</h2>
+
+      <div class="mt-8 space-y-3" id="faq">
+        <div class="faq-item border border-line/10 bg-panel rounded-xl overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between gap-4 p-5 font-extrabold text-right">آیا نصب محصولات در محل انجام می‌شود؟<span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-alt flex items-center justify-center transition">+</span></button>
+          <div class="faq-a hidden px-5 pb-5 text-sm leading-8 text-muted">بله؛ برای هود، اجاق و فر توکار، تکنسین مجرب ایزاکو در محل حاضر می‌شود، محل نصب را بررسی و محصول را به‌صورت استاندارد نصب می‌کند.</div>
+        </div>
+        <div class="faq-item border border-line/10 bg-panel rounded-xl overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between gap-4 p-5 font-extrabold text-right">گارانتی محصولات چقدر است؟<span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-alt flex items-center justify-center transition">+</span></button>
+          <div class="faq-a hidden px-5 pb-5 text-sm leading-8 text-muted">همه محصولات ایزاکو دارای گارانتی معتبر شرکتی و خدمات پس از فروش سراسری هستند. مدت گارانتی روی کارت هر محصول درج شده است.</div>
+        </div>
+        <div class="faq-item border border-line/10 bg-panel rounded-xl overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between gap-4 p-5 font-extrabold text-right">ارسال به شهرستان‌ها هم دارید؟<span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-alt flex items-center justify-center transition">+</span></button>
+          <div class="faq-a hidden px-5 pb-5 text-sm leading-8 text-muted">بله، ارسال به سراسر کشور با بسته‌بندی ایمن انجام می‌شود و زمان تحویل هنگام ثبت سفارش اعلام خواهد شد.</div>
+        </div>
+        <div class="faq-item border border-line/10 bg-panel rounded-xl overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between gap-4 p-5 font-extrabold text-right">برای انتخاب مدل مناسب چطور مشاوره بگیرم؟<span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-alt flex items-center justify-center transition">+</span></button>
+          <div class="faq-a hidden px-5 pb-5 text-sm leading-8 text-muted">فرم تماس را تکمیل کنید یا تماس بگیرید؛ کارشناسان ما بر اساس ابعاد آشپزخانه، سبک کابینت و بودجه شما بهترین ست را پیشنهاد می‌دهند.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal bg-bar text-white rounded-3xl p-7 sm:p-10 shadow-cardHover relative overflow-hidden">
+      <div class="absolute left-0 top-0 h-2 w-full gold-grad"></div>
+      <h3 class="text-2xl sm:text-3xl font-black">آماده تجهیز آشپزخانه‌تان هستید؟</h3>
+      <p class="mt-3 text-white/60 leading-8 text-sm">امروز برای شروع پروژه‌تان با ما در تماس باشید؛ مشاوره اولیه رایگان است.</p>
+
+      <form id="contactForm" class="mt-8 space-y-4 relative">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input required type="text" placeholder="نام و نام خانوادگی" class="py-3.5 px-4 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-gold placeholder:text-white/40 w-full">
+          <input required type="tel" placeholder="شماره موبایل" class="py-3.5 px-4 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-gold placeholder:text-white/40 w-full">
+        </div>
+        <select class="py-3.5 px-4 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-gold w-full text-white/80">
+          <option class="text-ink">موضوع: خرید محصول</option>
+          <option class="text-ink">مشاوره انتخاب ست آشپزخانه</option>
+          <option class="text-ink">خدمات پس از فروش و نصب</option>
+          <option class="text-ink">سایر</option>
+        </select>
+        <textarea rows="4" placeholder="پیام شما… (مثلاً: برای آشپزخانه ۱۲ متری، ست مشکی هود و اجاق می‌خواهم)" class="px-4 py-3.5 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-gold placeholder:text-white/40 w-full resize-none"></textarea>
+        <button class="w-full h-14 rounded-md gold-grad text-ink font-black text-base hover:opacity-90 transition">ثبت درخواست مشاوره رایگان</button>
+        <p id="formMsg" class="hidden text-center text-gold font-bold text-sm pt-1">درخواست شما ثبت شد؛ کارشناسان ایزاکو به‌زودی تماس می‌گیرند.</p>
+      </form>
+
+      <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-3 gap-3 text-center text-xs relative">
+        <div><p class="text-white/40 font-bold">تلفن</p><p class="mt-1 font-extrabold" dir="ltr">021 - 1234 5678</p></div>
+        <div><p class="text-white/40 font-bold">ایمیل</p><p class="mt-1 font-extrabold" dir="ltr">info@izago.ir</p></div>
+        <div><p class="text-white/40 font-bold">ساعات پاسخ</p><p class="mt-1 font-extrabold">شنبه تا پنجشنبه</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-bar text-white pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <p class="text-3xl font-black tracking-[0.18em]" dir="ltr">IZAGO</p>
+        <p class="mt-4 text-sm leading-8 text-white/60">تعریف استانداردی فراتر در تجهیزات آشپزخانه؛ هماهنگی بی‌نقص میان نوآوری، کیفیت و عملکرد.</p>
+        <div class="mt-5 flex gap-2">
+          <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition font-black text-xs" dir="ltr">IN</a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition font-black text-xs" dir="ltr">IG</a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition font-black text-xs" dir="ltr">TG</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-extrabold mb-4">دسترسی سریع</h4>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li><a class="hover:text-gold" href="#home">صفحه اصلی</a></li>
+          <li><a class="hover:text-gold" href="#products">محصولات ما</a></li>
+          <li><a class="hover:text-gold" href="#about">درباره ما</a></li>
+          <li><a class="hover:text-gold" href="#contact">ارتباط با ما</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-extrabold mb-4">محصولات</h4>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li><a class="hover:text-gold" href="#products">هود آشپزخانه</a></li>
+          <li><a class="hover:text-gold" href="#products">اجاق گاز</a></li>
+          <li><a class="hover:text-gold" href="#products">فر توکار</a></li>
+          <li><a class="hover:text-gold" href="#products">سینک و شیرآلات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-extrabold mb-4">مشاوره خرید</h4>
+        <p class="text-sm leading-7 text-white/60">شماره موبایلتان را بگذارید تا کارشناس ایزاکو برای مشاوره رایگان تماس بگیرد.</p>
+        <form class="mt-4 flex rounded-full bg-white p-1.5" onsubmit="event.preventDefault();this.querySelector('input').value='';this.nextElementSibling.classList.remove('hidden')">
+          <input type="tel" placeholder="شماره موبایل" class="flex-1 min-w-0 px-3 text-ink text-sm outline-none bg-transparent">
+          <button class="h-10 px-5 rounded-full bg-ink text-white text-sm font-bold shrink-0">ثبت</button>
+        </form>
+        <p class="hidden mt-3 text-gold text-sm font-bold">ثبت شد؛ به‌زودی تماس می‌گیریم.</p>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/40">
+      <p>© ۱۴۰۴ ایزاکو (IZAGO) — تمامی حقوق محفوظ است.</p>
+      <p>ساخته‌شده با Tailwind CSS • طرح الهام‌گرفته از Structo</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-6 z-[60] bg-bar text-white font-bold text-sm px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 translate-y-4 border border-white/10">
+  <span class="w-7 h-7 rounded-full gold-grad text-ink flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+  <span id="toastText">به سبد خرید اضافه شد.</span>
+</div>
+
+<script>
+/* ---------- Services data (Structo: Specialized Services × 8) ---------- */
+const services = [
+  {t:'هود آشپزخانه', d:'شومینه‌ای، زیرکابینتی و مخفی با مکش قوی و صدای کم.', cat:'hood'},
+  {t:'اجاق گاز', d:'شیشه‌ای و استیل، ۴ و ۵ شعله با سرشعله ایتالیایی.', cat:'hob'},
+  {t:'فر توکار', d:'برقی و گازی با فن کانوکشن و نمایشگر لمسی.', cat:'oven'},
+  {t:'سینک ظرفشویی', d:'استیل ۳۰۴ توکار و روکار در ابعاد متنوع.', cat:'sink'},
+  {t:'شیرآلات آشپزخانه', d:'اهرمی و شاوری با طراحی مدرن مشکی و استیل.', cat:'sink'},
+  {t:'مایکروویو توکار', d:'هماهنگ با ست کابینت، نصب تمیز و بی‌صدا.', cat:'oven'},
+  {t:'یخچال و فریزر', d:'کمپرسور اینورتر و مصرف انرژی بهینه.', cat:'all'},
+  {t:'مشاوره و نصب', d:'اندازه‌گیری، طراحی ست و نصب تخصصی در محل شما.', cat:'all'},
+];
+const iconSvg = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>';
+document.getElementById('serviceGrid').innerHTML = services.map(s=>`
+  <a href="#products" data-cat="${s.cat}" class="service-card reveal group bg-panel border border-line/10 rounded-2xl p-6 hover:shadow-cardHover hover:-translate-y-1 hover:border-gold transition">
+    <div class="rounded-2xl bg-gold text-ink p-3.5 w-fit">${iconSvg}</div>
+    <h3 class="mt-4 font-extrabold">${s.t}</h3>
+    <p class="mt-2 text-sm leading-7 text-muted">${s.d}</p>
+    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-gold">بیشتر بدانید
+      <svg class="w-4 h-4 group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></svg>
+    </span>
+  </a>`).join('');
+document.querySelectorAll('.service-card').forEach(c=>c.addEventListener('click',()=>setFilter(c.dataset.cat)));
+
+/* ---------- Theme toggle: moderate dark (default) <-> light ---------- */
+const htmlEl = document.documentElement;
+const sun = document.getElementById('iconSun'), moon = document.getElementById('iconMoon');
+function applyTheme(light){
+  htmlEl.classList.toggle('light', light);
+  htmlEl.classList.toggle('dark', !light);
+  sun.classList.toggle('hidden', light);
+  moon.classList.toggle('hidden', !light);
+  try{ localStorage.setItem('izago-theme', light ? 'light' : 'dark'); }catch(e){}
+}
+try{
+  if(localStorage.getItem('izago-theme') === 'light') applyTheme(true);
+}catch(e){}
+document.getElementById('themeBtn').addEventListener('click',()=>applyTheme(!htmlEl.classList.contains('light')));
+
+/* ---------- Hero collage: subtle parallax on mouse-move (Structo cs_parallax) ---------- */
+const collage = document.getElementById('heroCollage');
+if(collage && matchMedia('(hover:hover)').matches){
+  collage.addEventListener('mousemove', e=>{
+    const r = collage.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    collage.querySelectorAll('[data-depth]').forEach(el=>{
+      const d = +el.dataset.depth;
+      el.style.transform = `translate(${x*d}px, ${y*d}px) scale(1.045)`;
+    });
+  });
+  collage.addEventListener('mouseleave', ()=>collage.querySelectorAll('[data-depth]').forEach(el=>el.style.transform=''));
+}
+
+/* ---------- Mobile menu ---------- */
+const mm = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click',()=>mm.classList.toggle('hidden'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.add('hidden')));
+
+/* ---------- Product filter + header search ---------- */
+let activeFilter = 'all', query = '';
+const cards = [...document.querySelectorAll('.product-card')];
+function applyFilters(){
+  let visible = 0;
+  cards.forEach(c=>{
+    const okCat = activeFilter==='all' || c.dataset.category===activeFilter;
+    const okQ = !query || c.dataset.title.includes(query);
+    const show = okCat && okQ;
+    c.classList.toggle('hidden', !show);
+    if(show) visible++;
+  });
+  document.getElementById('noResult').classList.toggle('hidden', visible>0);
+}
+function setFilter(f){
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    const on = b.dataset.filter===f;
+    b.classList.toggle('bg-gold', on); b.classList.toggle('text-ink', on);
+    b.classList.toggle('bg-panel', !on); b.classList.toggle('border', !on); b.classList.toggle('border-line/15', !on);
+  });
+  applyFilters();
+}
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+['siteSearch','siteSearchMobile'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input',()=>{
+    query = el.value.trim();
+    applyFilters();
+    if(query) document.getElementById('products').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* ---------- Cart + toast + favourite ---------- */
+const faDigits = n => n.toLocaleString('fa-IR');
+let cart = 0;
+const toast = document.getElementById('toast');
+function showToast(msg){
+  document.getElementById('toastText').textContent = msg;
+  toast.classList.remove('opacity-0','translate-y-4','pointer-events-none');
+  setTimeout(()=>toast.classList.add('opacity-0','translate-y-4','pointer-events-none'), 2600);
+}
+document.querySelectorAll('.add-cart').forEach(btn=>btn.addEventListener('click',()=>{
+  cart++;
+  document.getElementById('cartBadge').textContent = faDigits(cart);
+  const title = btn.closest('.product-card').querySelector('h3').textContent;
+  showToast('«'+title+'» به سبد خرید اضافه شد.');
+  btn.textContent = 'اضافه شد ✓'; setTimeout(()=>btn.textContent='افزودن به سبد', 1600);
+}));
+document.querySelectorAll('.fav-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const on = btn.classList.toggle('text-red-500');
+  btn.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none');
+  showToast(on ? 'به علاقه‌مندی‌ها اضافه شد.' : 'از علاقه‌مندی‌ها حذف شد.');
+}));
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
+  const item = q.closest('.faq-item'), a = item.querySelector('.faq-a'), icon = item.querySelector('.faq-icon');
+  const open = !a.classList.contains('hidden');
+  document.querySelectorAll('.faq-a').forEach(x=>x.classList.add('hidden'));
+  document.querySelectorAll('.faq-icon').forEach(x=>x.textContent='+');
+  if(!open){ a.classList.remove('hidden'); icon.textContent='−'; }
+}));
+
+/* ---------- Contact form ---------- */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('formMsg').classList.remove('hidden');
+  showToast('درخواست مشاوره شما با موفقیت ثبت شد.');
+  e.target.reset();
+});
+
+/* ---------- Reveal on scroll + counters ---------- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('visible');
+  e.target.querySelectorAll('.counter').forEach(runCounter);
+  if(e.target.classList.contains('counter')) runCounter(e.target);
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const done = new WeakSet();
+function runCounter(el){
+  if(done.has(el)) return; done.add(el);
+  const target = +el.dataset.target, t0 = performance.now(), dur = 1600;
+  (function tick(t){
+    const p = Math.min((t-t0)/dur, 1);
+    el.textContent = faDigits(Math.round(target * (1-Math.pow(1-p,3))));
+    if(p<1) requestAnimationFrame(tick);
+  })(t0);
+}
+</script>
+</body>
+</html>

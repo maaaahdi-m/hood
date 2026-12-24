@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.title }}</title>
+</head>
+<body>
+  <p>
+    <a href="{% url 'home' %}">خانه</a> /
+    <a href="{% url 'product_list' %}">محصولات</a> /
+    {% if category.parent %}{{ category.parent.name }} / {% endif %}
+    {{ category.name }} /
+    {{ product.title }}
+  </p>
+
+  <h1>{{ product.title }}</h1>
+
+  {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.title }}" width="400">
+  {% else %}
+    <p>عکس محصول به‌زودی اضافه می‌شود.</p>
+  {% endif %}
+
+  <ul>
+    <li>مدل: {{ product.model_number }}</li>
+    {% if product.dimensions %}<li>ابعاد: {{ product.dimensions }}</li>{% endif %}
+    <li>سال ساخت: {{ product.year_made }}</li>
+    {% if product.installation_type %}<li>نوع نصب: {{ product.get_installation_type_display }}</li>{% endif %}
+    {% if product.burner_count %}<li>تعداد شعله: {{ product.burner_count }}</li>{% endif %}
+    {% if product.basin_count %}<li>تعداد لگن: {{ product.basin_count }}</li>{% endif %}
+    {% if product.thickness %}<li>ضخامت: {{ product.thickness }}</li>{% endif %}
+  </ul>
+
+  {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+
+  <h2>ویژگی‌ها</h2>
+  <ul>
+    {% for f in product.features.all %}
+      <li>{{ f.text }}</li>
+    {% empty %}
+      <li>ویژگی ثبت نشده است.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

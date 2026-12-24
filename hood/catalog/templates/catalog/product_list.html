@@ -9,6 +9,11 @@
   {% for product in products %}
     <article>
       <h2>{{ product.title }}</h2>
+
+      {% if product.category and product.slug %}
+        <a href="{% url 'product_detail' product.category.slug product.slug %}">مشاهده جزئیات</a>
+      {% endif %}
+
       <p>مدل: {{ product.model_number }}</p>
       <p>نوع: {{ product.category.name }}</p>
       {% if product.image %}

@@ -25,8 +25,7 @@ def message(request):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('' , message , name='home'),
-    path('catalog/',include('catalog.urls'))
+    path('',include('catalog.urls')),
 ]
 
 

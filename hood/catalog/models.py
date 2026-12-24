@@ -35,6 +35,7 @@ class Product(models.Model):
 
     title = models.CharField("نام محصول/مدل", max_length=200)
     model_number = models.CharField("شماره مدل", max_length=80, db_index=True)
+    slug = models.SlugField("نامک", max_length=120, unique=True)
 
     '''
     product_type = models.CharField(
