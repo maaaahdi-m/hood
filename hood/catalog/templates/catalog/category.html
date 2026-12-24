@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <title>{{ category.name }}</title>
-</head>
-<body>
+{% extends "catalog/base.html" %}
+{% block title %}{{ category.name }} | ایزاگو{% endblock %}
+
+{% block content %}
+<main class="mx-auto w-full max-w-6xl px-4 py-10">
+
   <p>
     <a href="{% url 'home' %}">خانه</a> /
     <a href="{% url 'product_list' %}">محصولات</a> /
@@ -31,11 +30,12 @@
   <h2>محصولات</h2>
   {% for product in products %}
     <p>
-      <a href="{% url 'product_detail' category.slug product.slug %}">{{ product.title }}</a>
+      <a href="{% url 'product_detail' product.category.slug product.slug %}">{{ product.title }}</a>
       — مدل: {{ product.model_number }}
     </p>
   {% empty %}
-    <p>در این دسته محصول مستقیمی ثبت نشده است.</p>
+    <p>در این دسته محصولی ثبت نشده است.</p>
   {% endfor %}
-</body>
-</html>
+
+</main>
+{% endblock %}

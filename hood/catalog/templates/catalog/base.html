@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ایزاگو | کاتالوگ محصولات آشپزخانه{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { vazir: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex min-h-screen flex-col bg-[#212121] font-vazir text-neutral-200">
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#181818]/95 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+            <a href="{% url 'home' %}" class="text-2xl font-extrabold tracking-wider text-[#C6A15B]">IZAGO</a>
+            <nav class="flex gap-5 overflow-x-auto whitespace-nowrap text-sm text-neutral-300">
+                <a class="transition hover:text-[#C6A15B]" href="{% url 'home' %}">خانه</a>
+                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_list' %}">همه محصولات</a>
+                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'sinks' %}">سینک</a>
+                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'hoods' %}">هود</a>
+                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'hobs' %}">اجاق گاز</a>
+                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'ovens' %}">فر</a>
+            </nav>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="mt-auto border-t border-white/10 bg-[#181818]">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-neutral-400 sm:grid-cols-3">
+            <div>
+                <div class="mb-3 text-xl font-extrabold text-[#C6A15B]">IZAGO</div>
+                <p>کاتالوگ محصولات آشپزخانه — سینک، هود، اجاق گاز و فر.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <div class="mb-1 font-bold text-neutral-200">دسته‌ها</div>
+                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'sinks' %}">سینک</a>
+                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'hoods' %}">هود</a>
+                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'hobs' %}">اجاق گاز</a>
+                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'ovens' %}">فر</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <div class="mb-1 font-bold text-neutral-200">دسترسی سریع</div>
+                <a class="hover:text-[#C6A15B]" href="{% url 'home' %}">خانه</a>
+                <a class="hover:text-[#C6A15B]" href="{% url 'product_list' %}">همه محصولات</a>
+            </div>
+        </div>
+        <div class="border-t border-white/5 py-4 text-center text-xs text-neutral-500">
+            © ایزاگو — کاتالوگ محصولات آشپزخانه
+        </div>
+    </footer>
+
+</body>
+</html>

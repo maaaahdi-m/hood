@@ -1,4 +1,6 @@
 {% load static %}
+
+{% block content %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" class="dark">
 <head>
@@ -78,7 +80,7 @@
 </head>
 
 <body class="bg-surface text-main font-vazir antialiased overflow-x-hidden transition-colors duration-300">
-
+<main class="mx-auto w-full max-w-6xl px-4 py-10">
 <!-- ================= HEADER (black bar + white search pill, like supplied mockup) ================= -->
 <header class="fixed top-0 inset-x-0 z-50 bg-bar text-white shadow-lg">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -876,5 +878,7 @@ function runCounter(el){
   })(t0);
 }
 </script>
+</main>
 </body>
 </html>
+{% endblock %}
