@@ -3,7 +3,6 @@ from django.contrib.staticfiles.finders import find as find_static
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
-from django.templatetags.static import static as static_url
 
 from .family_features import FAMILIES
 from .templatetags.catalog_extras import versioned_static
@@ -11,9 +10,9 @@ from .models import Category, Product
 
 CATEGORY_CARD_IMAGES = {
     "sinks": "catalog/img/sink-1.jpg",
-    "hoods": "catalog/img/hood-1.png",
-    "hobs": "catalog/img/gas-1.png",
-    "ovens": "catalog/img/oven-1.png",
+    "hoods": "catalog/img/hood-1.webp",
+    "hobs": "catalog/img/gas-1.webp",
+    "ovens": "catalog/img/oven-1.webp",
 }
 
 # ---------------------------------------------------------------------------
