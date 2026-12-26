@@ -1,63 +1,177 @@
+{% load static %}
+{% load catalog_extras %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ایزاگو | کاتالوگ محصولات آشپزخانه{% endblock %}</title>
+    <title>{% block title %}ایزاکو | کاتالوگ محصولات آشپزخانه{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}ایزاکو؛ کاتالوگ محصولات آشپزخانه — سینک، هود، اجاق گاز و فر توکار با طراحی ماندگار و مشخصات فنی کامل.{% endblock %}">
+
+    <script>
+        /* جلوگیری از پرش تم پیش از بارگذاری استایل‌ها */
+        document.documentElement.classList.add('js');
+        (function () {
+            try {
+                var t = localStorage.getItem('izaco-theme') || localStorage.getItem('izago-theme');
+                if (t === 'light') {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { vazir: ['Vazirmatn', 'Tahoma', 'sans-serif'] }
+                    colors: {
+                        surface: 'rgb(var(--bg) / <alpha-value>)',
+                        alt:     'rgb(var(--alt) / <alpha-value>)',
+                        panel:   'rgb(var(--panel) / <alpha-value>)',
+                        main:    'rgb(var(--text) / <alpha-value>)',
+                        muted:   'rgb(var(--muted) / <alpha-value>)',
+                        line:    'rgb(var(--line) / <alpha-value>)',
+                        bar:     'rgb(var(--bar) / <alpha-value>)',
+                        ink: '#171717',
+                        gold: { DEFAULT: '#C6A15B', dark: '#A9823F', light: '#E7CE8F' }
+                    },
+                    fontFamily: { vazir: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
+                    boxShadow: {
+                        card: '0 10px 35px rgba(0,0,0,.18)',
+                        cardHover: '0 22px 45px rgba(0,0,0,.30)'
+                    }
                 }
             }
         }
     </script>
+    <link rel="stylesheet" href="{% static 'catalog/css/site.css' %}">
+    {% block extra_head %}{% endblock %}
 </head>
-<body class="flex min-h-screen flex-col bg-[#212121] font-vazir text-neutral-200">
 
-    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#181818]/95 backdrop-blur">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-            <a href="{% url 'home' %}" class="text-2xl font-extrabold tracking-wider text-[#C6A15B]">IZAGO</a>
-            <nav class="flex gap-5 overflow-x-auto whitespace-nowrap text-sm text-neutral-300">
-                <a class="transition hover:text-[#C6A15B]" href="{% url 'home' %}">خانه</a>
-                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_list' %}">همه محصولات</a>
-                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'sinks' %}">سینک</a>
-                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'hoods' %}">هود</a>
-                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'hobs' %}">اجاق گاز</a>
-                <a class="transition hover:text-[#C6A15B]" href="{% url 'product_category' 'ovens' %}">فر</a>
+<body class="flex min-h-screen flex-col bg-surface font-vazir text-main antialiased overflow-x-hidden">
+
+    <!-- ================= HEADER مشترک همه صفحات ================= -->
+    <header class="site-header sticky top-0 inset-x-0 z-50 bg-bar text-white shadow-lg">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-[76px] items-center justify-between gap-4">
+
+                <!-- لوگوی برند -->
+                <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-3 group">
+                    <span class="text-[26px] sm:text-[28px] font-black leading-none tracking-[0.18em] transition-colors group-hover:text-gold" dir="ltr">IZACO</span>
+                    <span class="hidden md:block h-9 w-px bg-white/20"></span>
+                    <span class="hidden md:block text-xs leading-5 text-white/70">محصولات آشپزخانه<br><span class="font-bold text-gold">ایزاکو</span></span>
+                </a>
+
+                <!-- منوی دسکتاپ -->
+                <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="منوی اصلی">
+                    <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">صفحه اصلی</a>
+                    <a href="{% url 'product_list' %}" class="nav-link {% if request.path|startswith:'/products' %}active{% endif %}">محصولات ما</a>
+                    <a href="{% url 'about' %}" class="nav-link {% if request.path|startswith:'/about' %}active{% endif %}">درباره ما</a>
+                    <a href="{% url 'contact' %}" class="nav-link {% if request.path|startswith:'/contact' %}active{% endif %}">ارتباط با ما</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- تغییر تم -->
+                    <button type="button" id="themeBtn" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition hover:border-gold hover:text-gold" aria-label="تغییر حالت روشن و تاریک" title="تغییر حالت روشن / تاریک">
+                        <svg id="iconSun" class="theme-icon-sun h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        <svg id="iconMoon" class="theme-icon-moon h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+                    </button>
+
+                    <!-- دکمه منوی موبایل -->
+                    <button type="button" id="menuBtn" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition hover:border-gold hover:text-gold lg:hidden" aria-label="باز کردن منو" aria-controls="mobileMenu" aria-expanded="false">
+                        <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- منوی موبایل -->
+        <div id="mobileMenu" class="hidden border-t border-white/10 bg-bar px-4 py-5 sm:px-6 lg:hidden">
+            <nav class="flex flex-col text-[15px] font-medium" aria-label="منوی موبایل">
+                <a href="{% url 'home' %}" class="py-3 border-b border-white/5 {% if request.path == '/' %}text-gold font-bold{% else %}text-white/85{% endif %}">صفحه اصلی</a>
+                <a href="{% url 'product_list' %}" class="py-3 border-b border-white/5 {% if request.path|startswith:'/products' %}text-gold font-bold{% else %}text-white/85{% endif %}">محصولات ما</a>
+                <a href="{% url 'about' %}" class="py-3 border-b border-white/5 {% if request.path|startswith:'/about' %}text-gold font-bold{% else %}text-white/85{% endif %}">درباره ما</a>
+                <a href="{% url 'contact' %}" class="py-3 {% if request.path|startswith:'/contact' %}text-gold font-bold{% else %}text-white/85{% endif %}">ارتباط با ما</a>
             </nav>
         </div>
     </header>
 
-    {% block content %}{% endblock %}
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
 
-    <footer class="mt-auto border-t border-white/10 bg-[#181818]">
-        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-neutral-400 sm:grid-cols-3">
-            <div>
-                <div class="mb-3 text-xl font-extrabold text-[#C6A15B]">IZAGO</div>
-                <p>کاتالوگ محصولات آشپزخانه — سینک، هود، اجاق گاز و فر.</p>
-            </div>
-            <div class="flex flex-col gap-2">
-                <div class="mb-1 font-bold text-neutral-200">دسته‌ها</div>
-                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'sinks' %}">سینک</a>
-                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'hoods' %}">هود</a>
-                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'hobs' %}">اجاق گاز</a>
-                <a class="hover:text-[#C6A15B]" href="{% url 'product_category' 'ovens' %}">فر</a>
-            </div>
-            <div class="flex flex-col gap-2">
-                <div class="mb-1 font-bold text-neutral-200">دسترسی سریع</div>
-                <a class="hover:text-[#C6A15B]" href="{% url 'home' %}">خانه</a>
-                <a class="hover:text-[#C6A15B]" href="{% url 'product_list' %}">همه محصولات</a>
+    <!-- ================= FOOTER مشترک همه صفحات ================= -->
+    <footer class="border-t border-white/10 bg-bar text-white">
+        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+            <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+                <div>
+                    <div class="flex items-baseline gap-3">
+                        <span class="text-2xl font-black tracking-[0.18em] text-gold" dir="ltr">IZACO</span>
+                        <span class="text-sm font-bold text-white/80">ایزاکو</span>
+                    </div>
+                    <p class="mt-4 text-sm leading-8 text-white/60">
+                        کاتالوگ تجهیزات آشپزخانه ایزاکو؛ معرفی مدل‌های سینک، هود، اجاق گاز و فر توکار با مشخصات فنی و ویژگی‌های هر محصول.
+                    </p>
+                    <a href="{% url 'about' %}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-gold hover:text-gold-light transition">
+                        آشنایی بیشتر با ایزاکو
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></svg>
+                    </a>
+                </div>
+
+                <div>
+                    <h3 class="mb-4 text-sm font-extrabold tracking-wide text-white">دسته‌های محصول</h3>
+                    <ul class="space-y-2.5 text-sm text-white/60">
+                        <li><a class="hover:text-gold transition" href="{% url 'product_category' 'sinks' %}">سینک آشپزخانه</a></li>
+                        <li><a class="hover:text-gold transition" href="{% url 'product_category' 'hoods' %}">هود آشپزخانه</a></li>
+                        <li><a class="hover:text-gold transition" href="{% url 'product_category' 'hobs' %}">اجاق گاز</a></li>
+                        <li><a class="hover:text-gold transition" href="{% url 'product_category' 'ovens' %}">فر توکار</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="mb-4 text-sm font-extrabold tracking-wide text-white">دسترسی سریع</h3>
+                    <ul class="space-y-2.5 text-sm text-white/60">
+                        <li><a class="hover:text-gold transition" href="{% url 'home' %}">صفحه اصلی</a></li>
+                        <li><a class="hover:text-gold transition" href="{% url 'product_list' %}">همه محصولات</a></li>
+                        <li><a class="hover:text-gold transition" href="{% url 'about' %}">درباره ما</a></li>
+                        <li><a class="hover:text-gold transition" href="{% url 'contact' %}">ارتباط با ما</a></li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                    <div class="flex items-center gap-2.5 text-gold">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.17l-2.27 1.52a11.04 11.04 0 005.29 5.29l1.52-2.27a1 1 0 011.17-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+                        <h3 class="text-sm font-extrabold text-white">مشاوره و استعلام قیمت</h3>
+                    </div>
+                    <p class="mt-3 text-xs leading-7 text-white/60">
+                        برای اطلاع از قیمت، موجودی و راهنمای انتخاب مناسب‌ترین مدل، از صفحه تماس با ما استفاده کنید.
+                    </p>
+                    <a href="{% url 'contact' %}" class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl gold-btn text-sm">
+                        تماس با ایزاکو
+                    </a>
+                </div>
             </div>
         </div>
-        <div class="border-t border-white/5 py-4 text-center text-xs text-neutral-500">
-            © ایزاگو — کاتالوگ محصولات آشپزخانه
+
+        <div class="border-t border-white/10 py-5 text-center text-xs text-white/45">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center sm:justify-between gap-2 px-4 sm:px-6 lg:px-8">
+                <p>© ایزاکو (<span dir="ltr">IZACO</span>) — تمامی حقوق محفوظ است.</p>
+                <p>کاتالوگ محصولات آشپزخانه</p>
+            </div>
         </div>
     </footer>
 
+    <script src="{% static 'catalog/js/site.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

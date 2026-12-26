@@ -1,0 +1,28 @@
+{% load catalog_extras %}
+{% if filter_groups %}
+<div class="rounded-2xl border border-line/10 bg-panel p-4 sm:p-6 shadow-card">
+  <div class="flex items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <svg class="h-5 w-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <h2 class="text-sm sm:text-base font-extrabold text-main">فیلتر محصولات</h2>
+    </div>
+    {% if has_filters %}
+      <a href="{{ clear_url }}" class="text-xs sm:text-sm font-bold text-gold transition hover:text-gold-light hover:underline">حذف فیلترها</a>
+    {% endif %}
+  </div>
+
+  <div class="mt-5 space-y-4 border-t border-line/5 pt-5">
+    {% for group in filter_groups %}
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="ml-2 text-xs sm:text-sm font-bold text-muted">{{ group.label }}:</span>
+        <a href="{% filter_link group.param '' %}"
+           class="rounded-full px-4 py-2 text-xs sm:text-sm transition {% if not group.selected %}gold-grad font-bold text-ink{% else %}border border-line/15 text-main hover:border-gold hover:text-gold{% endif %}">همه</a>
+        {% for opt in group.options %}
+          <a href="{% filter_link group.param opt.value %}"
+             class="rounded-full px-4 py-2 text-xs sm:text-sm transition {% if group.selected == opt.value %}gold-grad font-bold text-ink{% else %}border border-line/15 text-main hover:border-gold hover:text-gold{% endif %}">{{ opt.label }}</a>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

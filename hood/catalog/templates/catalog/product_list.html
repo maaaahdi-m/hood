@@ -1,32 +1,57 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <title>محصولات ایزاکو</title>
-</head>
-<body>
-  <h1>محصولات</h1>
-  {% for product in products %}
-    <article>
-      <h2>{{ product.title }}</h2>
+{% extends "catalog/base.html" %}
+{% load catalog_extras %}
 
-      {% if product.category and product.slug %}
-        <a href="{% url 'product_detail' product.category.slug product.slug %}">مشاهده جزئیات</a>
-      {% endif %}
+{% block title %}همه محصولات | ایزاکو{% endblock %}
+{% block meta_description %}همه محصولات آشپزخانه ایزاکو؛ مشاهده سینک، هود، اجاق گاز و فر توکار بر اساس دسته و مشخصات.{% endblock %}
 
-      <p>مدل: {{ product.model_number }}</p>
-      <p>نوع: {{ product.category.name }}</p>
-      {% if product.image %}
-        <img src="{{ product.image.url }}" alt="{{ product.title }}" width="320">
-      {% endif %}
-      <ul>
-        {% for f in product.features.all %}
-          <li>{{ f.text }}</li>
-        {% endfor %}
-      </ul>
-    </article>
-  {% empty %}
-    <p>هنوز محصولی ثبت نشده است.</p>
-  {% endfor %}
-</body>
-</html>
+{% block content %}
+<section class="border-b border-line/10 bg-alt py-10 sm:py-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted" aria-label="مسیر صفحه">
+      <a class="transition hover:text-gold" href="{% url 'home' %}">خانه</a>
+      <svg class="h-3.5 w-3.5 text-muted/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+      <span class="font-bold text-main">همه محصولات</span>
+    </nav>
+
+    <div class="mt-5">
+      <h1 class="text-3xl font-black sm:text-4xl">همه محصولات</h1>
+      <p class="mt-3 max-w-2xl leading-8 text-muted">ویترین کامل محصولات ایزاکو. برای دیدن مدل‌ها و فیلترهای مخصوص هر خانواده، وارد دسته موردنظر شوید.</p>
+    </div>
+  </div>
+</section>
+
+<div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+  {% url 'product_list' as product_list_url %}
+
+  <!-- ۴ کارت دسته محصول (مشابه صفحه اصلی) -->
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {% for item in category_items %}
+      {% include "catalog/_category_card.html" with item=item %}
+    {% endfor %}
+  </div>
+
+  <div class="mt-14 flex items-center gap-3">
+    <span class="h-6 w-1 rounded-full bg-gold"></span>
+    <h2 class="text-xl font-black sm:text-2xl">فهرست محصولات</h2>
+  </div>
+
+  {% if products %}
+    <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {% for product in products %}
+        {% include "catalog/_product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+
+    {% include "catalog/_pagination.html" %}
+  {% else %}
+    <div class="mt-6 rounded-3xl border border-line/10 bg-panel px-6 py-16 text-center shadow-card">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold/10 text-gold">
+        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5M8.5 11h5"/></svg>
+      </div>
+      <p class="mt-5 text-lg font-extrabold">محصولی برای نمایش پیدا نشد.</p>
+      <p class="mt-2 text-sm text-muted">فعلاً محصولی در کاتالوگ ثبت نشده است.</p>
+      <a href="{% url 'home' %}" class="mt-6 inline-flex h-11 items-center rounded-xl gold-btn px-6 text-sm">بازگشت به صفحه اصلی</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<!-- قاب عکس کارخانه (مشترک بین صفحه اصلی و درباره ما) -->
+<!-- عکس واقعی کارخانه (factory.webp) از پوشه hood/catalog/static/catalog/img خوانده می‌شود -->
+{% if factory_image_url %}
+  <div class="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-cardHover reveal">
+    <img src="{{ factory_image_url }}" alt="کارخانه تولید محصولات آشپزخانه ایزاکو" class="h-full w-full object-cover">
+  </div>
+{% else %}
+  <div class="relative flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-gold/40 bg-alt p-8 text-center shadow-card reveal">
+    <div class="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-gold/10"></div>
+    <div class="relative flex flex-col items-center">
+      <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-gold/10 text-gold ring-8 ring-gold/5">
+        <svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V10l5 3V10l5 3V4h6v17M8 17h1m3 0h1m4 0h1"/></svg>
+      </div>
+      <p class="mt-5 text-lg font-extrabold text-main">عکس کارخانه ایزاکو</p>
+      <p class="mt-2 max-w-xs text-xs leading-6 text-muted">قاب موقت آماده — عکس واقعی کارخانه بعداً جایگزین این کادر می‌شود.</p>
+    </div>
+  </div>
+{% endif %}

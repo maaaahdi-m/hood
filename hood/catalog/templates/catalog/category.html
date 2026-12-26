@@ -1,41 +1,79 @@
 {% extends "catalog/base.html" %}
-{% block title %}{{ category.name }} | ایزاگو{% endblock %}
+{% load catalog_extras %}
+
+{% block title %}{{ category.name }} | ایزاکو{% endblock %}
+{% block meta_description %}محصولات دسته {{ category.name }} از کاتالوگ ایزاکو؛ مشاهده مدل‌ها، مشخصات و ویژگی‌های فنی.{% endblock %}
 
 {% block content %}
-<main class="mx-auto w-full max-w-6xl px-4 py-10">
-
-  <p>
-    <a href="{% url 'home' %}">خانه</a> /
-    <a href="{% url 'product_list' %}">محصولات</a> /
-    {% if category.parent.parent %}{{ category.parent.parent.name }} / {% endif %}
-    {% if category.parent %}{{ category.parent.name }} / {% endif %}
-    {{ category.name }}
-  </p>
-
-  <h1>{{ category.name }}</h1>
-
-  {% if category.description %}
-    <p>{{ category.description }}</p>
-  {% endif %}
-
-  {% if children %}
-    <h2>زیردسته‌ها</h2>
-    <ul>
-      {% for child in children %}
-        <li><a href="{% url 'product_category' child.slug %}">{{ child.name }}</a></li>
+<section class="border-b border-line/10 bg-alt py-10 sm:py-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted" aria-label="مسیر صفحه">
+      <a class="transition hover:text-gold" href="{% url 'home' %}">خانه</a>
+      {% for crumb in breadcrumbs %}
+        <svg class="h-3.5 w-3.5 text-muted/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        {% if forloop.last %}
+          <span class="font-bold text-main">{{ crumb.name }}</span>
+        {% else %}
+          <a class="transition hover:text-gold" href="{% url 'product_category' crumb.slug %}">{{ crumb.name }}</a>
+        {% endif %}
       {% endfor %}
-    </ul>
+    </nav>
+
+    <div class="mt-5">
+      <h1 class="text-3xl font-black sm:text-4xl">{{ category.name }}</h1>
+      {% if category.description %}
+        <p class="mt-3 max-w-3xl leading-8 text-muted">{{ category.description }}</p>
+      {% else %}
+        <p class="mt-3 max-w-3xl leading-8 text-muted">مشاهده مدل‌های موجود در دسته {{ category.name }} به همراه مشخصات و ویژگی‌های هر محصول.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+  {% url 'product_category' category.slug as category_url %}
+
+  <!-- جابه‌جایی بین دسته‌های هم‌سطح -->
+  {% if siblings %}
+    <div class="flex flex-wrap items-center gap-2">
+      {% for sib in siblings %}
+        <a href="{% url 'product_category' sib.slug %}"
+           class="rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition {% if sib.pk == category.pk %}gold-grad text-ink{% else %}border border-line/15 bg-panel text-main hover:border-gold hover:text-gold{% endif %}">
+          {{ sib.name }}
+        </a>
+      {% endfor %}
+    </div>
   {% endif %}
 
-  <h2>محصولات</h2>
-  {% for product in products %}
-    <p>
-      <a href="{% url 'product_detail' product.category.slug product.slug %}">{{ product.title }}</a>
-      — مدل: {{ product.model_number }}
-    </p>
-  {% empty %}
-    <p>در این دسته محصولی ثبت نشده است.</p>
-  {% endfor %}
+  <!-- فیلتر محصولات بر اساس داده‌های دیتابیس -->
+  {% if filter_groups %}
+    <div class="mt-6">
+      {% include "catalog/_filter_controls.html" with clear_url=category_url %}
+    </div>
+  {% endif %}
 
-</main>
+  {% if products %}
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {% for product in products %}
+        {% include "catalog/_product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+
+    {% include "catalog/_pagination.html" %}
+  {% else %}
+    <div class="mt-8 rounded-3xl border border-line/10 bg-panel px-6 py-16 text-center shadow-card">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold/10 text-gold">
+        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5M8.5 11h5"/></svg>
+      </div>
+      <p class="mt-5 text-lg font-extrabold">محصولی با این فیلترها پیدا نشد.</p>
+      {% if has_filters %}
+        <p class="mt-2 text-sm text-muted">ترکیب فیلترهای انتخابی نتیجه‌ای ندارد؛ فیلترها را حذف کنید یا ترکیب دیگری را امتحان کنید.</p>
+        <a href="{{ category_url }}" class="mt-6 inline-flex h-11 items-center rounded-xl gold-btn px-6 text-sm">حذف فیلترها</a>
+      {% else %}
+        <p class="mt-2 text-sm text-muted">در این دسته هنوز محصولی ثبت نشده است.</p>
+        <a href="{% url 'product_list' %}" class="mt-6 inline-flex h-11 items-center rounded-xl gold-btn px-6 text-sm">مشاهده همه محصولات</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
 {% endblock %}
